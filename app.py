@@ -118,3 +118,7 @@ def create_app(db_path=None):
             "GET /api/learners/<id>/progress", "GET /api/learners/<id>/next", "GET /api/health"])
 
     return app
+
+
+# Vercel zero-config entrypoint
+app = create_app()
