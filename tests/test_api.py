@@ -19,6 +19,14 @@ class ApiTests(unittest.TestCase):
     def answer(self, lid, topic, ok):
         return self.c.post(f"/api/learners/{lid}/answers", json={"topic": topic, "correct": ok})
 
+    def test_learner_and_answer_require_objects(self):
+        self.assertEqual(self.learner(name=None).status_code, 400)
+        learner = self.learner().get_json()
+        for path in ["/api/learners", f"/api/learners/{learner['id']}/answers"]:
+            response = self.c.post(path, json=["example"])
+            self.assertEqual(response.status_code, 400)
+            self.assertIn("error", response.get_json())
+
     def test_health(self):
         self.assertEqual(self.c.get("/api/health").get_json(), {"status": "ok", "db": "up"})
 

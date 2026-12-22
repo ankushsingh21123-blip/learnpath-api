@@ -20,7 +20,13 @@ Built for a Python Development internship application. Built with substantial AI
 pip install -r requirements.txt
 python -m unittest discover -s tests -t .
 ```
-8 tests cover validation, 404s, mastery updates, recency weighting, topic selection and difficulty.
+9 tests cover validation, 404s, mastery updates, recency weighting, topic selection and difficulty.
 
 ## Deploy
 Vercel Python runtime via `api/index.py`. The SQLite file lives in `/tmp` (set `DB_PATH` to change it), so data on the serverless deployment is demo-only and can reset.
+
+## Check the demo
+
+[Open the service health check](https://learnpath-api.vercel.app/api/health). Use fictional examples only. The hosted database is temporary.
+
+Learner and answer requests must be JSON objects. Use a fictional name and an integer age from 3 to 12.

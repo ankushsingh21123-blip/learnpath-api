@@ -68,8 +68,10 @@ def create_app(db_path=None):
 
     @app.post("/api/learners")
     def add_learner():
-        body = request.get_json(silent=True) or {}
-        name = str(body.get("name", "")).strip()
+        body = request.get_json(silent=True)
+        if not isinstance(body, dict):
+            return jsonify(error="expected a JSON object"), 400
+        name = body["name"].strip() if isinstance(body.get("name"), str) else ""
         age = body.get("age")
         if not name:
             return jsonify(error="name is required"), 400
@@ -83,7 +85,9 @@ def create_app(db_path=None):
     def add_answer(lid):
         if not learner_or_404(lid):
             return jsonify(error="learner not found"), 404
-        body = request.get_json(silent=True) or {}
+        body = request.get_json(silent=True)
+        if not isinstance(body, dict):
+            return jsonify(error="expected a JSON object"), 400
         topic, correct = body.get("topic"), body.get("correct")
         if topic not in TOPICS:
             return jsonify(error="topic must be one of: " + ", ".join(TOPICS)), 400
